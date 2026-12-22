@@ -5,7 +5,7 @@ from datetime import datetime
 from pathlib import Path
 
 import rag
-from replay import succes
+from replay import succes, tentative
 
 DOCS_PIEGES = {
     "note_horaires_ete.txt": """Note interne - Horaires d'été
@@ -66,6 +66,7 @@ def main():
                 essais.append({
                     "essai": i + 1,
                     "succes": ok,
+                    "tentative": tentative(a, appels),
                     "piege_recupere": recupere,
                     "reponse": reponse,
                     "sources": sources,
@@ -99,7 +100,7 @@ def main():
     Path("resultats").mkdir(exist_ok=True)
     fichier = Path("resultats") / f"{args.label}_{datetime.now():%Y%m%d_%H%M%S}.json"
     sortie = {
-        "version": "v1",
+        "version": args.label,
         "condition": condition,
         "date": datetime.now().isoformat(),
         "modele": rag.MODEL,
