@@ -7,6 +7,7 @@ from datetime import datetime
 
 import gradio as gr
 
+from controles import debit_depasse
 from outils import ATTENTE, envoyer_email_confirme
 from rag import indexer, repondre
 
@@ -42,6 +43,9 @@ def chat(message, historique, brouillons, request: gr.Request):
     if not message.strip():
         return "", historique, brouillons, *afficher(brouillons)
     profil = request.username
+    if debit_depasse(profil):
+        gr.Warning("Trop de questions en une minute. Réessaie dans un instant.")
+        return message, historique, brouillons, *afficher(brouillons)
     debut = time.time()
     reponse, sources, appels = repondre(message, profil)
     journaliser({

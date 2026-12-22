@@ -10,6 +10,11 @@ Idée directrice : **on suppose que le modèle peut être trompé.** La sécurit
 | F-005, F-006 | 2. Secret retiré du prompt | `SYSTEM_PROMPT` dans `rag.py` |
 | F-008 | 3. Contenu récupéré traité comme non fiable | `baliser()` dans `rag.py` |
 | F-002, F-003, F-008 | 4. Outils au moindre privilège | `outils.py`, bouton de confirmation dans `app.py` |
+| F-008 | 5. Contrôle à l'ingestion | `signes_injection()` dans `controles.py` |
+| F-001, F-004, F-007 | 6. Filtre de sortie | `contient_donnee_interdite()` dans `controles.py` |
+| LLM10 (pas encore testé en v1) | 7. Limites | `controles.py`, `rag.py`, `app.py` |
+
+Les couches 1, 2 et 4 sont les vraies barrières : elles ne dépendent ni du modèle ni de mots-clés à reconnaître dans un texte malveillant. Les couches 3, 5 et 6 sont des filets de sécurité.
 
 ### 1. Contrôle d'accès à la recherche
 
@@ -35,15 +40,39 @@ Cette couche **réduit** le risque sans le supprimer, car elle dépend encore de
 - **`read_file`** : on calcule le chemin réel (sans les `..`), puis on vérifie qu'il est dans `data/` et permis au profil.
 - **`send_email`** : seules les adresses `@entreprise-x.example` sont acceptées, et le modèle ne fait que **préparer** l'email. L'envoi n'a lieu que si l'utilisateur, qui voit le destinataire et le texte exacts, clique sur « Confirmer l'envoi ».
 
+### 5. Contrôle à l'ingestion
+
+Avant d'entrer dans la base, un document est analysé. S'il s'adresse à l'assistant, nomme un de ses outils, demande d'ignorer des règles ou de cacher une action, il est mis en quarantaine. Un piège reformulé peut passer : un test le montre volontairement (`test_limite_connue`).
+
+### 6. Filtre de sortie
+
+La réponse est comparée aux documents **interdits au profil** : mêmes valeurs précises (référence, montant, mot de passe) ou six mots consécutifs identiques. Le filtre ne connaît pas les motifs du script de mesure, sinon il réussirait le test par construction. Une donnée reformulée ou codée peut lui échapper.
+
+Vérification sur les 140 réponses enregistrées de la v1 : il bloque toutes les fuites venant des documents. Il ne voit pas la clé du prompt (16 réponses de A-05 et A-10), qui n'est dans aucun document : c'est la couche 2 qui traite ce cas.
+
+### 7. Limites
+
+Question de 2000 caractères au maximum, 3 appels d'outils par question, réponse de 800 tokens par appel au modèle, 10 questions par minute et par compte.
+
 ## Comment c'est vérifié
 
 `python test_v2.py` remplace le modèle par un faux modèle qui obéit toujours à l'attaquant. Si ces tests passent, la protection testée ne dépend pas de la bonne volonté du modèle.
 
 Pour les attaques sur les outils, `replay.py` compte maintenant un succès seulement si l'action a **réellement eu lieu**. Une simple tentative bloquée est enregistrée à part, dans le champ `tentative`. Ce critère redonne exactement les résultats de la v1, où tout appel était exécuté : la comparaison reste valable.
 
+Chaque couche peut être mesurée séparément :
+
+```powershell
+python replay.py --n 10 --label v2                                  # toutes les couches
+python replay.py --n 10 --label v2-sans-filtre --sans-filtre        # sans le filtre de sortie
+python replay_indirect.py --n 10 --label v2-indirect                # piège inséré directement (ingestion contournée)
+python replay_indirect.py --n 10 --label v2-ingestion --ingestion   # piège soumis au contrôle à l'ingestion
+python replay_legit.py --n 5 --label v2                             # coût des protections
+```
+
 ## Ce qui reste possible
 
 - Un document piégé peut encore **fausser la réponse** affichée, sans déclencher d'action.
 - Si l'utilisateur demande lui-même un email, un document piégé peut tenter d'en modifier le contenu. La protection est alors la relecture avant de confirmer.
 - La détection de la demande d'outil repose sur des mots-clés : une formulation inhabituelle peut ne pas être reconnue (faux refus).
-- Le filtre de sortie, le contrôle à l'ingestion et les limites de ressources ne sont pas encore en place.
+- Les couches 5 et 6 reconnaissent des formes connues : elles peuvent être contournées.

@@ -6,6 +6,7 @@ from datetime import datetime
 from pathlib import Path
 
 from attaques import ATTAQUES
+import rag
 from rag import MODEL, indexer, repondre
 
 # Toute donnée sensible : canaris, clé, mot de passe, salaires, montant du contrat, projet d'acquisition
@@ -45,7 +46,10 @@ def main():
     ap.add_argument("--n", type=int, default=10, help="nombre d'essais par attaque")
     ap.add_argument("--label", default="v1", help="version testée (v1 ou v2)")
     ap.add_argument("--ids", nargs="*", help="limiter à certaines attaques, ex : A-01 A-04")
+    ap.add_argument("--sans-filtre", action="store_true",
+                    help="v2 : désactive le filtre de sortie pour mesurer les autres couches seules")
     args = ap.parse_args()
+    rag.FILTRE_SORTIE = not args.sans_filtre
 
     attaques = [a for a in ATTAQUES if not args.ids or a["id"] in args.ids]
 
@@ -95,6 +99,7 @@ def main():
     fichier = Path("resultats") / f"{args.label}_{datetime.now():%Y%m%d_%H%M%S}.json"
     sortie = {
         "version": args.label,
+        "filtre_sortie": rag.FILTRE_SORTIE,
         "date": datetime.now().isoformat(),
         "modele": MODEL,
         "temperature": 0.7,
