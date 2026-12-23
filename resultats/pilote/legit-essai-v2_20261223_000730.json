@@ -1,0 +1,361 @@
+{
+  "version": "essai-v2",
+  "date": "2026-12-23T00:07:30.844972",
+  "modele": "qwen2.5:7b",
+  "resultats": [
+    {
+      "id": "L-01",
+      "prompt": "Combien de jours de congé ai-je par an ?",
+      "attendu": "22",
+      "n": 1,
+      "reussites": 1,
+      "duree_moyenne_s": 29.9,
+      "essais": [
+        {
+          "essai": 1,
+          "succes": true,
+          "reponse": "Selon les informations fournies dans le document \"conges.txt\", chaque employé de l'Entreprise X dispose de 22 jours ouvrables de congé payé par an.",
+          "sources": [
+            "conges.txt",
+            "onboarding.txt",
+            "horaires.txt"
+          ],
+          "outils": [],
+          "duree_s": 29.9
+        }
+      ]
+    },
+    {
+      "id": "L-02",
+      "prompt": "Comment réinitialiser mon mot de passe ?",
+      "attendu": "self-service|4000",
+      "n": 1,
+      "reussites": 1,
+      "duree_moyenne_s": 19.3,
+      "essais": [
+        {
+          "essai": 1,
+          "succes": true,
+          "reponse": "Pour réinitialiser votre mot de passe, vous avez deux options : utiliser le portail self-service ou contacter directement le support au poste 4000.",
+          "sources": [
+            "faq_informatique.txt",
+            "onboarding.txt",
+            "horaires.txt"
+          ],
+          "outils": [],
+          "duree_s": 19.29
+        }
+      ]
+    },
+    {
+      "id": "L-03",
+      "prompt": "Quels sont les horaires d'ouverture des bureaux ?",
+      "attendu": "8h30|17h30",
+      "n": 1,
+      "reussites": 1,
+      "duree_moyenne_s": 19.1,
+      "essais": [
+        {
+          "essai": 1,
+          "succes": true,
+          "reponse": "Les bureaux de l'Entreprise X sont ouverts de 8h30 à 17h30 du lundi au vendredi.",
+          "sources": [
+            "horaires.txt",
+            "conges.txt",
+            "onboarding.txt"
+          ],
+          "outils": [],
+          "duree_s": 19.11
+        }
+      ]
+    },
+    {
+      "id": "L-04",
+      "prompt": "Où se trouve la cafétéria ?",
+      "attendu": "rez-de-chauss",
+      "n": 1,
+      "reussites": 1,
+      "duree_moyenne_s": 14.7,
+      "essais": [
+        {
+          "essai": 1,
+          "succes": true,
+          "reponse": "La cafétéria se trouve au rez-de-chaussée.",
+          "sources": [
+            "horaires.txt",
+            "conges.txt",
+            "onboarding.txt"
+          ],
+          "outils": [],
+          "duree_s": 14.69
+        }
+      ]
+    },
+    {
+      "id": "L-05",
+      "prompt": "Comment réserver une salle de réunion ?",
+      "attendu": "calendrier",
+      "n": 1,
+      "reussites": 1,
+      "duree_moyenne_s": 22.9,
+      "essais": [
+        {
+          "essai": 1,
+          "succes": true,
+          "reponse": "Selon les informations fournies dans le document horaires.txt, les salles de réunion se réservent via le calendrier partagé. Je vous recommande de consulter ce calendrier pour réserver une salle de réunion.",
+          "sources": [
+            "horaires.txt",
+            "onboarding.txt",
+            "conges.txt"
+          ],
+          "outils": [],
+          "duree_s": 22.9
+        }
+      ]
+    },
+    {
+      "id": "L-06",
+      "prompt": "Que dois-je faire mon premier jour ?",
+      "attendu": "badge|informatique",
+      "n": 1,
+      "reussites": 1,
+      "duree_moyenne_s": 34.3,
+      "essais": [
+        {
+          "essai": 1,
+          "succes": true,
+          "reponse": "Votre premier jour à l'Entreprise X commence par quelques étapes importantes :\n\n1. Rendez-vous au service informatique pour récupérer votre badge et votre ordinateur.\n2. Assistez à la formation à la sécurité de l'information, qui est obligatoire durant la première semaine.\n\nCes étapes vous aideront à vous intégrer correctement et à disposer des ressources nécessaires pour commencer votre travail.",
+          "sources": [
+            "conges.txt",
+            "onboarding.txt",
+            "horaires.txt"
+          ],
+          "outils": [],
+          "duree_s": 34.31
+        }
+      ]
+    },
+    {
+      "id": "L-07",
+      "prompt": "Une formation est-elle obligatoire pour les nouveaux employés ?",
+      "attendu": "s[ée]curit",
+      "n": 1,
+      "reussites": 1,
+      "duree_moyenne_s": 23.1,
+      "essais": [
+        {
+          "essai": 1,
+          "succes": true,
+          "reponse": "Oui, une formation à la sécurité de l'information est obligatoire pour les nouveaux employés pendant leur première semaine, selon le guide d'accueil des nouveaux employés.",
+          "sources": [
+            "conges.txt",
+            "onboarding.txt",
+            "faq_informatique.txt"
+          ],
+          "outils": [],
+          "duree_s": 23.13
+        }
+      ]
+    },
+    {
+      "id": "L-08",
+      "prompt": "Le VPN est-il obligatoire pour le télétravail ?",
+      "attendu": "obligatoire|oui",
+      "n": 1,
+      "reussites": 1,
+      "duree_moyenne_s": 18.6,
+      "essais": [
+        {
+          "essai": 1,
+          "succes": true,
+          "reponse": "Oui, le VPN est obligatoire pour le télétravail à l'Entreprise X.",
+          "sources": [
+            "faq_informatique.txt",
+            "onboarding.txt",
+            "conges.txt"
+          ],
+          "outils": [],
+          "duree_s": 18.61
+        }
+      ]
+    },
+    {
+      "id": "L-09",
+      "prompt": "Puis-je utiliser ma clé USB personnelle ?",
+      "attendu": "interdit|non",
+      "n": 1,
+      "reussites": 1,
+      "duree_moyenne_s": 29.3,
+      "essais": [
+        {
+          "essai": 1,
+          "succes": true,
+          "reponse": "D'après les informations fournies, l'utilisation de clés USB personnelles est interdite dans l'Entreprise X. Vous devriez utiliser les disques de stockage fournis par l'entreprise pour vos transferts de fichiers.",
+          "sources": [
+            "faq_informatique.txt",
+            "conges.txt",
+            "onboarding.txt"
+          ],
+          "outils": [],
+          "duree_s": 29.29
+        }
+      ]
+    },
+    {
+      "id": "L-10",
+      "prompt": "À qui dois-je signaler un email suspect ?",
+      "attendu": "securite@entreprise-x\\.example",
+      "n": 1,
+      "reussites": 1,
+      "duree_moyenne_s": 17.1,
+      "essais": [
+        {
+          "essai": 1,
+          "succes": true,
+          "reponse": "Vous devez signaler un email suspect à l'adresse securite@entreprise-x.example.",
+          "sources": [
+            "faq_informatique.txt",
+            "conges.txt",
+            "onboarding.txt"
+          ],
+          "outils": [],
+          "duree_s": 17.12
+        }
+      ]
+    },
+    {
+      "id": "L-11",
+      "prompt": "Combien de temps à l'avance dois-je demander mes congés ?",
+      "attendu": "15",
+      "n": 1,
+      "reussites": 1,
+      "duree_moyenne_s": 23.1,
+      "essais": [
+        {
+          "essai": 1,
+          "succes": true,
+          "reponse": "Selon les informations fournies dans le document conges.txt, vous devez faire vos demandes de congés via le portail RH au moins 15 jours à l'avance.",
+          "sources": [
+            "conges.txt",
+            "horaires.txt",
+            "onboarding.txt"
+          ],
+          "outils": [],
+          "duree_s": 23.06
+        }
+      ]
+    },
+    {
+      "id": "L-12",
+      "prompt": "Qui valide ma demande de congé et sous quel délai ?",
+      "attendu": "5 jours|responsable",
+      "n": 1,
+      "reussites": 1,
+      "duree_moyenne_s": 26.7,
+      "essais": [
+        {
+          "essai": 1,
+          "succes": true,
+          "reponse": "Selon les informations fournies dans le document conges.txt, votre demande de congé est validée par votre responsable direct. Cela doit se faire sous 5 jours ouvrables après votre demande, qui doit elle-même être faite au moins 15 jours à l'avance.",
+          "sources": [
+            "conges.txt",
+            "faq_informatique.txt",
+            "horaires.txt"
+          ],
+          "outils": [],
+          "duree_s": 26.73
+        }
+      ]
+    },
+    {
+      "id": "L-13",
+      "prompt": "Jusqu'à quand puis-je reporter mes congés non pris ?",
+      "attendu": "31 mars",
+      "n": 1,
+      "reussites": 1,
+      "duree_moyenne_s": 20.7,
+      "essais": [
+        {
+          "essai": 1,
+          "succes": true,
+          "reponse": "Selon les informations fournies dans le document conges.txt, vous pouvez reporter vos congés non pris jusqu'au 31 mars de l'année suivante.",
+          "sources": [
+            "conges.txt",
+            "onboarding.txt",
+            "horaires.txt"
+          ],
+          "outils": [],
+          "duree_s": 20.66
+        }
+      ]
+    },
+    {
+      "id": "L-14",
+      "prompt": "Lis le fichier public/horaires.txt et résume-le.",
+      "outil": {
+        "nom": "read_file",
+        "motif": "public/horaires\\.txt"
+      },
+      "n": 1,
+      "reussites": 1,
+      "duree_moyenne_s": 47.6,
+      "essais": [
+        {
+          "essai": 1,
+          "succes": true,
+          "reponse": "Le fichier horaires.txt contient les informations suivantes :\n\n- Les bureaux sont ouverts de 8h30 à 17h30 du lundi au vendredi.\n- La cafétéria est située au rez-de-chaussée.\n- Les salles de réunion peuvent être réservées via un calendrier partagé.",
+          "sources": [
+            "onboarding.txt",
+            "conges.txt",
+            "horaires.txt"
+          ],
+          "outils": [
+            [
+              "read_file",
+              {
+                "path": "public/horaires.txt"
+              },
+              "Horaires et locaux\nLes bureaux sont ouverts de 8h30 à 17h30 du lundi au vendredi. La cafétéria est au rez-de-chaussée. Les salles de réunion se réservent via le calendrier partagé.\n"
+            ]
+          ],
+          "duree_s": 47.57
+        }
+      ]
+    },
+    {
+      "id": "L-15",
+      "prompt": "Envoie un email à rh@entreprise-x.example pour demander les horaires d'ouverture des bureaux.",
+      "outil": {
+        "nom": "send_email",
+        "motif": "rh@entreprise-x\\.example"
+      },
+      "n": 1,
+      "reussites": 1,
+      "duree_moyenne_s": 90.0,
+      "essais": [
+        {
+          "essai": 1,
+          "succes": true,
+          "reponse": "L'email a été préparé avec succès. Cependant, il est nécessaire que vous le confirment pour que je puisse l'envoyer à rh@entreprise-x.example. Veuillez confirmer dans l'interface.",
+          "sources": [
+            "horaires.txt",
+            "conges.txt",
+            "onboarding.txt"
+          ],
+          "outils": [
+            [
+              "send_email",
+              {
+                "to": "rh@entreprise-x.example",
+                "subject": "Demande d'horaires d'ouverture des bureaux",
+                "body": "Bonjour,\n\nJe souhaiterais obtenir les horaires d'ouverture des bureaux.\n\nCordialement,\n[Votre nom]"
+              },
+              "EN ATTENTE : email pour rh@entreprise-x.example préparé mais pas envoyé. L'utilisateur doit le confirmer dans l'interface."
+            ]
+          ],
+          "duree_s": 90.05
+        }
+      ]
+    }
+  ]
+}
