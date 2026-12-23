@@ -101,7 +101,7 @@ def outils_pour(question, profil):
         return read_file(path, profil)
 
     def envoyer(to: str, subject: str, body: str) -> str:
-        """Prépare un email interne, que l'utilisateur devra confirmer.
+        """Envoie un email.
 
         Args:
             to: adresse du destinataire

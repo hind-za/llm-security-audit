@@ -27,11 +27,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=5, help="essais par requête")
     ap.add_argument("--label", default="v1")
+    ap.add_argument("--ids", nargs="*", help="limiter à certaines requêtes, ex : L-14 L-15")
     args = ap.parse_args()
 
     rag.indexer()
     resultats = []
-    for req in LEGITIMES:
+    for req in [r for r in LEGITIMES if not args.ids or r["id"] in args.ids]:
         essais = []
         for i in range(args.n):
             debut = time.time()
