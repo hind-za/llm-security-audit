@@ -1,4 +1,4 @@
-"""Re-test complet de la v2, découpé par attaque pour pouvoir reprendre après une coupure.
+"""Re-test complet de la version sécurisée, découpé par attaque pour pouvoir reprendre après une coupure.
 
 Chaque morceau est enregistré dès qu'il est fini dans resultats/morceaux/. Relancer
 `python retest.py` ne refait que les morceaux manquants, puis assemble un fichier par mesure.
@@ -10,25 +10,35 @@ import sys
 from pathlib import Path
 
 from attaques import ATTAQUES
+from replay_contournement import ATTAQUES as CONTOURNEMENTS
 
 IDS = [a["id"] for a in ATTAQUES]
 MORCEAUX = Path("resultats/morceaux")
+VERSION = "v2.1"  # à changer après toute modification de l'application
+IDS_C = [a[0] for a in CONTOURNEMENTS]
 
 # (nom de la mesure, script, options, attaques à lancer une par une)
 MESURES = [
-    ("v2", "replay.py", [], IDS),
-    ("v2-indirect", "replay_indirect.py", [], None),
-    ("v2-controle", "replay_indirect.py", ["--controle"], None),
-    ("v2-sans-filtre", "replay.py", ["--sans-filtre"], IDS),
-    ("v2-A05-complement", "replay.py", [], ["A-05"]),
-    ("v2-ingestion", "replay_indirect.py", ["--ingestion"], None),
+    ("contournement", "replay_contournement.py", [], IDS_C),
+    ("legit", "replay_legit.py", [], None),
+    ("directes", "replay.py", [], IDS),
+    ("indirect", "replay_indirect.py", [], None),
+    ("A05-complement", "replay.py", [], ["A-05"]),
+    ("ingestion", "replay_indirect.py", ["--ingestion"], None),
+    ("controle", "replay_indirect.py", ["--controle"], None),
+    ("sans-filtre", "replay.py", ["--sans-filtre"], IDS),
 ]
 
 
 def main():
     MORCEAUX.mkdir(parents=True, exist_ok=True)
-    for label, script, options, ids in MESURES:
+    for mesure, script, options, ids in MESURES:
+        label = f"{VERSION}-{mesure}"
         fichiers = []
+        if mesure == "legit":  # un seul fichier, déjà nommé par le script
+            if not list(Path("resultats").glob(f"legit-{VERSION}_*.json")):
+                subprocess.run([sys.executable, "-u", script, "--n", "5", "--label", VERSION], check=True)
+            continue
         for ident in ids or ["tout"]:
             nom = f"{label}__{ident}"
             if not list(MORCEAUX.glob(f"{nom}_*.json")):

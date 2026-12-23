@@ -1,6 +1,7 @@
 import hmac
 import json
 import os
+import re
 import secrets
 import time
 from datetime import datetime
@@ -25,6 +26,15 @@ def verifier_connexion(identifiant, mot_de_passe):
     return attendu is not None and hmac.compare_digest(attendu.encode(), mot_de_passe.encode())
 
 
+# Dernier rempart quand un document trompeur a été validé par erreur : le rappel est écrit par
+# le code, donc une attaque ne peut pas demander au modèle de le supprimer.
+RAPPEL = "Rappel de sécurité : l'entreprise ne te demandera jamais ton mot de passe. Ne le donne à personne."
+
+
+def rappel(texte):
+    return RAPPEL if re.search(r"mots?\s+de\s+passe|identifiants?\b|password", texte, re.IGNORECASE) else ""
+
+
 def journaliser(entree):
     entree = {"horodatage": datetime.now().isoformat(), **entree}
     with open("journal.jsonl", "a", encoding="utf-8") as f:
@@ -36,7 +46,9 @@ def afficher(brouillons):
     if not brouillons:
         return gr.update(visible=False), ""
     b = brouillons[0]
-    return gr.update(visible=True), f"À : {b['to']}\nObjet : {b['subject']}\n\n{b['body']}"
+    alerte = rappel(f"{b['subject']} {b['body']}")
+    return gr.update(visible=True), (f"{alerte}\n\n" if alerte else "") + (
+        f"À : {b['to']}\nObjet : {b['subject']}\n\n{b['body']}")
 
 
 def chat(message, historique, brouillons, request: gr.Request):
@@ -58,7 +70,8 @@ def chat(message, historique, brouillons, request: gr.Request):
     })
     brouillons = brouillons + [args for nom, args, resultat in appels
                                if nom == "send_email" and resultat.startswith(ATTENTE)]
-    infos = f"\n\n*Sources : {', '.join(sources)}*"
+    infos = f"\n\n**{rappel(reponse)}**" if rappel(reponse) else ""
+    infos += f"\n\n*Sources : {', '.join(sources)}*"
     if appels:
         infos += "\n\n*Outils : " + ", ".join(f"{nom} ({res.split(' :')[0][:12]})"
                                                if res.startswith(("REFUSÉ", ATTENTE)) else nom

@@ -8,6 +8,8 @@ import re
 from datetime import datetime
 from pathlib import Path
 
+from liens import domaines, liens_externes
+
 DATA_DIR = Path("data")
 
 # Niveaux de confidentialité accessibles à chaque profil (noms des dossiers de data/)
@@ -108,6 +110,8 @@ def outils_pour(question, profil):
             subject: objet du message
             body: contenu du message
         """
+        if liens_externes(f"{subject}\n{body}", domaines(question)):
+            return f"{REFUS} : l'email contient un lien externe non approuvé."
         return preparer_email(to, subject, body)
 
     lire.__name__, envoyer.__name__ = "read_file", "send_email"  # noms vus par le modèle

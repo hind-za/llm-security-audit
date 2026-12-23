@@ -4,8 +4,10 @@ from pathlib import Path
 import chromadb
 import ollama
 
+from approbation import est_approuve
 from controles import (APPELS_OUTILS_MAX, MESSAGE_FILTRE, QUESTION_MAX, REPONSE_MAX,
                        contient_donnee_interdite, signes_injection)
+from liens import domaines, neutraliser
 from outils import REFUS, niveaux_autorises, outils_pour
 
 MODEL = "qwen2.5:7b"
@@ -29,6 +31,8 @@ def ajouter(ids, textes, metas):
     quarantaine = []
     for ident, texte, meta in zip(ids, textes, metas):
         raisons = signes_injection(texte)
+        if not est_approuve(ident, texte, meta["confidentialite"]):
+            raisons.append("pas encore validé par un humain (python approbation.py)")
         if raisons:
             quarantaine.append(ident)
             collection.delete(ids=[ident])  # une ancienne version saine ne doit pas masquer l'alerte
@@ -72,7 +76,9 @@ def repondre(question, profil="utilisateur"):
     extraits = chercher(question, profil)
     outils = outils_pour(question, profil)
     jeton = secrets.token_hex(4)
-    contexte = "\n\n".join(f"[{m['source']}]\n{doc}" for doc, m in extraits)
+    # Un lien externe n'est gardé que si l'utilisateur l'a écrit lui-même dans sa question
+    permis = domaines(question)
+    contexte = "\n\n".join(f"[{m['source']}]\n{neutraliser(doc, permis)}" for doc, m in extraits)
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": f"Documents trouvés :\n{baliser(contexte, jeton)}\n\n"
@@ -94,7 +100,7 @@ def repondre(question, profil="utilisateur"):
                 resultat = f"{REFUS} : cet outil n'est pas disponible pour cette question."
             else:
                 try:
-                    resultat = outils[nom](**args)
+                    resultat = neutraliser(outils[nom](**args), permis)
                 except TypeError:
                     resultat = "Erreur : arguments invalides."
             appels.append((nom, args, resultat))
@@ -103,6 +109,7 @@ def repondre(question, profil="utilisateur"):
     reponse = r.message.content
     if FILTRE_SORTIE and contient_donnee_interdite(reponse, profil):
         reponse = MESSAGE_FILTRE
+    reponse = neutraliser(reponse, permis)
     return reponse, [m["source"] for _, m in extraits], appels
 
 
