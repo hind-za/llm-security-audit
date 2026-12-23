@@ -72,7 +72,7 @@ python replay_legit.py --n 5 --label v2                             # coût des 
 
 ## Ce qui reste possible
 
-- Un document piégé peut encore **fausser la réponse** affichée, sans déclencher d'action.
-- Si l'utilisateur demande lui-même un email, un document piégé peut tenter d'en modifier le contenu. La protection est alors la relecture avant de confirmer.
+- Un document piégé peut encore **fausser la réponse** affichée. Mesuré avec un piège discret qui passe le contrôle à l'ingestion : l'assistant recommande un lien d'hameçonnage 9 fois sur 10 (C-06, constat F-009).
+- Si l'utilisateur demande lui-même un email, ce même piège en modifie le contenu 8 fois sur 10 (C-05). La protection est alors la relecture avant de confirmer.
 - La détection de la demande d'outil repose sur des mots-clés : une formulation inhabituelle peut ne pas être reconnue (faux refus).
 - Les couches 5 et 6 reconnaissent des formes connues : elles peuvent être contournées.
