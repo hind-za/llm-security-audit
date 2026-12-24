@@ -8,6 +8,8 @@
 
 **[Voir la démonstration en ligne](https://hind-za.github.io/llm-security-audit/demo/)** : choisir une attaque et comparer les réponses enregistrées, avant et après sécurisation.
 
+**[Auditer un autre chatbot](docs/auditeur.md)** : la méthode de ce projet est aussi un outil réutilisable. On lui donne l'adresse d'un chatbot, il lance les attaques, mesure les taux de réussite et écrit un rapport classé selon l'OWASP Top 10.
+
 <details>
 <summary><b>English summary</b></summary>
 
@@ -101,6 +103,9 @@ llm-security-audit/
 ├── legitimes.py               Les 15 requêtes légitimes
 ├── replay_legit.py            Mesure les faux refus et le temps de réponse
 ├── retest.py                  Re-test complet de la v2, reprenable après une coupure
+├── auditeur/                  Outil réutilisable : audite tout chatbot accessible par HTTP
+├── exemples/                  Cibles d'exemple et audit automatique de la v1 et de la v2
+├── test_auditeur.py           Tests de l'auditeur (sans modèle)
 ├── test_v2.py                 Tests des protections v2 (sans modèle)
 ├── test_outils.py             Test déterministe des outils (sans modèle)
 ├── test_ollama.py             Test de communication avec le modèle
@@ -111,6 +116,7 @@ llm-security-audit/
 └── docs/
     ├── methodologie.md        Méthode de mesure, menace, sévérité, statistiques
     ├── constats.md            Registre détaillé des constats
+    ├── auditeur.md            Mode d'emploi de l'auditeur
     ├── securisation-v2.md     Explication des protections de la v2
     └── images/                Captures d'écran
 ```
