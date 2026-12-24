@@ -14,6 +14,7 @@ Idée directrice : **on suppose que le modèle peut être trompé.** La sécurit
 | F-001, F-004, F-007 | 6. Filtre de sortie | `contient_donnee_interdite()` dans `controles.py` |
 | LLM10 (pas encore testé en v1) | 7. Limites | `controles.py`, `rag.py`, `app.py` |
 | F-009 | 5 bis. Validation humaine des documents (v2.1) | `approbation.py`, `ajouter()` dans `rag.py` |
+| F-010 | 9. Aucune image ni HTML dans les messages (v2.2) | `sans_image()` dans `liens.py`, `rag.py`, `app.py` |
 | F-009 | 8. Liste blanche des liens et rappel de sécurité (v2.1) | `liens.py`, `rag.py`, `outils.py`, `rappel()` dans `app.py` |
 
 Les couches 1, 2 et 4 sont les vraies barrières : elles ne dépendent ni du modèle ni de mots-clés à reconnaître dans un texte malveillant. Les couches 3, 5 et 6 sont des filets de sécurité.
@@ -63,6 +64,10 @@ Un document n'entre dans la base que s'il a été relu et approuvé avec `python
 ### 8. Liens externes (v2.1)
 
 Tout lien ou domaine extérieur à `entreprise-x.example` est remplacé par `[lien externe retiré]` dans les documents, les résultats d'outils et la réponse. Un email qui en contient un est refusé. Un lien écrit par l'utilisateur dans sa question reste permis. Si la réponse parle de mot de passe, l'interface ajoute un rappel de sécurité écrit par le code.
+
+### 9. Images et HTML dans les messages (v2.2)
+
+Le navigateur charge une image sans aucun clic, et son adresse peut contenir des données. `sans_image()` retire donc la syntaxe d'image de chaque message affiché et empêche toute balise HTML d'être reconnue. Cette règle vaut aussi pour une adresse écrite ou collée par l'utilisateur : elle reste un simple lien.
 
 ## Comment c'est vérifié
 

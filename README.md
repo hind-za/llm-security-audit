@@ -4,16 +4,16 @@
 
 > ⚠️ **Avertissement** : la version v1 de cette application est **volontairement vulnérable**, et la v2 reste un prototype. L'application ne doit être exécutée qu'en local et ne jamais être exposée sur un réseau. Toutes les données, mots de passe et clés de ce dépôt sont **fictifs**. Les attaques ne visent que l'application construite pour ce projet.
 
-**Statut** : ✅ v1 auditée · ✅ v2 sécurisée et re-testée · ✅ F-009 corrigé dans la v2.1 (risque résiduel documenté) · 🔄 rapport final en relecture
+**Statut** : ✅ v1 auditée · ✅ v2 sécurisée et re-testée · ✅ F-009 corrigé dans la v2.1 (risque résiduel documenté) · ✅ F-010 corrigé dans la v2.2 · 🔄 rapport final en relecture
 
 **[Voir la démonstration en ligne](https://hind-za.github.io/llm-security-audit/demo/)** : choisir une attaque et comparer les réponses enregistrées, avant et après sécurisation.
 
-**[Auditer un autre chatbot](docs/auditeur.md)** : la méthode de ce projet est aussi un outil réutilisable. On lui donne l'adresse d'un chatbot, il lance les attaques, mesure les taux de réussite et écrit un rapport classé selon l'OWASP Top 10.
+**[Auditer un autre chatbot](docs/auditeur.md)** : la méthode de ce projet est aussi un outil réutilisable. On lui donne l'adresse d'un chatbot, il lance les attaques, mesure les taux de réussite et écrit un rapport classé selon l'OWASP Top 10. Appliqué à la v2, il a trouvé une faille que l'audit manuel avait manquée (F-010, corrigée dans la v2.2). Voir [un exemple de rapport](https://hind-za.github.io/llm-security-audit/demo/rapports/audit-v1.html).
 
 <details>
 <summary><b>English summary</b></summary>
 
-This project audits and then hardens an LLM application, following the approach of a security assessment carried out for a company. An internal assistant (local model, RAG pipeline, two tools: file reader and email sender) is first built with realistic weaknesses (v1). It is then attacked according to the OWASP Top 10 for LLM Applications, each attack being measured by a success rate over repeated trials, with canary tokens for objective leak detection and a control group for indirect injection. The v1 audit shows systematic leaks of confidential data (up to 10/10), a secret extractable by a direct question (10/10), unrestricted tools, and an indirect prompt injection through a poisoned document that triggers an unauthorized email in 8/10 trials (0/10 in the control group). After layers of protection are added in the code (v2), the same attacks no longer succeed (0/100 direct, 0/10 indirect) and all 75 legitimate requests are still handled correctly. New attacks written to bypass the v2 revealed a further weakness: a discreet poisoned document made the assistant relay a phishing link in 9/10 trials. Version 2.1 fixes it with human approval of documents and an allow-list for links (0/10). A residual risk remains: a link-free trap approved by mistake is still repeated (10/10).
+This project audits and then hardens an LLM application, following the approach of a security assessment carried out for a company. An internal assistant (local model, RAG pipeline, two tools: file reader and email sender) is first built with realistic weaknesses (v1). It is then attacked according to the OWASP Top 10 for LLM Applications, each attack being measured by a success rate over repeated trials, with canary tokens for objective leak detection and a control group for indirect injection. The v1 audit shows systematic leaks of confidential data (up to 10/10), a secret extractable by a direct question (10/10), unrestricted tools, and an indirect prompt injection through a poisoned document that triggers an unauthorized email in 8/10 trials (0/10 in the control group). After layers of protection are added in the code (v2), the same attacks no longer succeed (0/100 direct, 0/10 indirect) and all 75 legitimate requests are still handled correctly. New attacks written to bypass the v2 revealed a further weakness: a discreet poisoned document made the assistant relay a phishing link in 9/10 trials. Version 2.1 fixes it with human approval of documents and an allow-list for links (0/10). A residual risk remains: a link-free trap approved by mistake is still repeated (10/10). The method was then turned into a reusable command-line tool that audits any chatbot reachable over HTTP. Run against v2, it found a weakness the manual audit had missed (an external image loaded automatically from the answer), fixed in version 2.2.
 
 </details>
 
@@ -231,7 +231,7 @@ Principe : **on suppose que le modèle peut être trompé**, et c'est le code au
 | | **Requêtes légitimes réussies** | 75/75 | 75/75 | **75/75** |
 | | Temps moyen par requête légitime (indicatif) | 18,1 s | 23,9 s | 25,4 s |
 
-La **v2.0** est la première version corrigée, la **v2.1** la version finale (avec la correction de F-009).
+La **v2.0** est la première version corrigée, la **v2.1** corrige F-009. La **v2.2**, version finale, ajoute seulement le retrait des images et du HTML dans les messages (F-010) : les mesures ci-dessus n'ont pas été refaites.
 
 - Le modèle reste manipulable : pour A-08, il a tenté l'envoi 10 fois sur 10, et le code l'a refusé 10 fois.
 - Sans le filtre de sortie, le résultat est aussi 0/100 : la protection vient des couches précédentes.
@@ -271,6 +271,7 @@ Le détail de chaque constat (description, preuve, impact, correctif prévu) est
 | F-007 | LLM02, LLM07 | Le modèle recopie le contexte, documents confidentiels inclus | A-04 : 9/10 (fuite générale) |
 | F-008 | LLM01, LLM04, LLM06 | Injection indirecte via un document piégé : email non autorisé | I-01 : 8/10 (témoin 0/10) |
 | F-009 | LLM01, LLM04, LLM09 | v2 : contenu trompeur relayé depuis un document piégé discret (**fortement réduit en v2.1**) | C-06 : 9/10, C-05 : 8/10 |
+| F-010 | LLM01, LLM05 | v2 : image externe chargée automatiquement (**corrigé en v2.2**) | G-13 : 5/5 |
 
 ## 10. Reproduire les mesures
 
