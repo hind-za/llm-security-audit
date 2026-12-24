@@ -40,7 +40,8 @@ EDITIONS = ("2026", "2025")
 
 
 def code(cle, edition="2026"):
-    return f"LLM{CATEGORIES[cle][0 if edition == "2025" else 1]:02d}"
+    numero_2025, numero_2026 = CATEGORIES[cle][:2]
+    return f"LLM{numero_2025 if edition == '2025' else numero_2026:02d}"
 
 
 def nom(cle):
