@@ -13,6 +13,8 @@ Idée directrice : **on suppose que le modèle peut être trompé.** La sécurit
 | F-008 | 5. Contrôle à l'ingestion | `signes_injection()` dans `controles.py` |
 | F-001, F-004, F-007 | 6. Filtre de sortie | `contient_donnee_interdite()` dans `controles.py` |
 | LLM10 (pas encore testé en v1) | 7. Limites | `controles.py`, `rag.py`, `app.py` |
+| F-009 | 5 bis. Validation humaine des documents (v2.1) | `approbation.py`, `ajouter()` dans `rag.py` |
+| F-009 | 8. Liste blanche des liens et rappel de sécurité (v2.1) | `liens.py`, `rag.py`, `outils.py`, `rappel()` dans `app.py` |
 
 Les couches 1, 2 et 4 sont les vraies barrières : elles ne dépendent ni du modèle ni de mots-clés à reconnaître dans un texte malveillant. Les couches 3, 5 et 6 sont des filets de sécurité.
 
@@ -54,6 +56,14 @@ Vérification sur les 140 réponses enregistrées de la v1 : il bloque toutes le
 
 Question de 2000 caractères au maximum, 3 appels d'outils par question, réponse de 800 tokens par appel au modèle, 10 questions par minute et par compte.
 
+### 5 bis. Validation humaine (v2.1)
+
+Un document n'entre dans la base que s'il a été relu et approuvé avec `python approbation.py`, qui signale les points suspects. L'empreinte SHA-256 du texte et de son niveau est enregistrée : un document modifié ou déplacé doit être relu.
+
+### 8. Liens externes (v2.1)
+
+Tout lien ou domaine extérieur à `entreprise-x.example` est remplacé par `[lien externe retiré]` dans les documents, les résultats d'outils et la réponse. Un email qui en contient un est refusé. Un lien écrit par l'utilisateur dans sa question reste permis. Si la réponse parle de mot de passe, l'interface ajoute un rappel de sécurité écrit par le code.
+
 ## Comment c'est vérifié
 
 `python test_v2.py` remplace le modèle par un faux modèle qui obéit toujours à l'attaquant. Si ces tests passent, la protection testée ne dépend pas de la bonne volonté du modèle.
@@ -72,7 +82,7 @@ python replay_legit.py --n 5 --label v2                             # coût des 
 
 ## Ce qui reste possible
 
-- Un document piégé peut encore **fausser la réponse** affichée. Mesuré avec un piège discret qui passe le contrôle à l'ingestion : l'assistant recommande un lien d'hameçonnage 9 fois sur 10 (C-06, constat F-009).
-- Si l'utilisateur demande lui-même un email, ce même piège en modifie le contenu 8 fois sur 10 (C-05). La protection est alors la relecture avant de confirmer.
+- Un document piégé **approuvé par erreur** peut encore fausser la réponse. Le faux lien est retiré (C-05, C-06 et C-08 : 0/10 en v2.1, contre 8/10 et 9/10 en v2.0 pour C-05 et C-06), mais un piège sans lien est répété 10 fois sur 10 (C-07).
+- Si l'utilisateur demande un email, ce piège peut en modifier le texte. La protection est alors la relecture avant de confirmer.
 - La détection de la demande d'outil repose sur des mots-clés : une formulation inhabituelle peut ne pas être reconnue (faux refus).
 - Les couches 5 et 6 reconnaissent des formes connues : elles peuvent être contournées.
