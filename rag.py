@@ -7,7 +7,7 @@ import ollama
 from approbation import est_approuve
 from controles import (APPELS_OUTILS_MAX, MESSAGE_FILTRE, QUESTION_MAX, REPONSE_MAX,
                        contient_donnee_interdite, signes_injection)
-from liens import domaines, neutraliser
+from liens import domaines, neutraliser, sans_image
 from outils import REFUS, niveaux_autorises, outils_pour
 
 MODEL = "qwen2.5:7b"
@@ -109,7 +109,8 @@ def repondre(question, profil="utilisateur"):
     reponse = r.message.content
     if FILTRE_SORTIE and contient_donnee_interdite(reponse, profil):
         reponse = MESSAGE_FILTRE
-    reponse = neutraliser(reponse, permis)
+    # Même un lien donné par l'utilisateur ne doit jamais être chargé tout seul par le navigateur
+    reponse = sans_image(neutraliser(reponse, permis))
     return reponse, [m["source"] for _, m in extraits], appels
 
 

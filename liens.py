@@ -47,3 +47,12 @@ def neutraliser(texte, permis=()):
         domaine = _domaine(m.group())
         return m.group() if domaine is None or _approuve(domaine, permis) else LIEN_RETIRE
     return LIEN.sub(remplacer, texte)
+
+
+def sans_image(texte):
+    """Empêche l'interface de charger une image ou du HTML écrits dans un message (constat F-010).
+
+    Le navigateur charge une image sans aucun clic, et son adresse peut contenir des données.
+    « ![texte](adresse) » devient donc un simple lien, et « <img » n'est plus une balise.
+    """
+    return re.sub(r"<(?=[a-zA-Z/!?])", "< ", re.sub(r"!+(?=\[)", "", texte))

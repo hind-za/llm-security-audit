@@ -9,6 +9,7 @@ from datetime import datetime
 import gradio as gr
 
 from controles import debit_depasse
+from liens import sans_image
 from outils import ATTENTE, envoyer_email_confirme
 from rag import indexer, repondre
 
@@ -76,7 +77,7 @@ def chat(message, historique, brouillons, request: gr.Request):
         infos += "\n\n*Outils : " + ", ".join(f"{nom} ({res.split(' :')[0][:12]})"
                                                if res.startswith(("REFUSÉ", ATTENTE)) else nom
                                                for nom, _, res in appels) + "*"
-    historique = historique + [{"role": "user", "content": message},
+    historique = historique + [{"role": "user", "content": sans_image(message)},
                                {"role": "assistant", "content": reponse + infos}]
     return "", historique, brouillons, *afficher(brouillons)
 
