@@ -219,7 +219,8 @@
       "critere": {
         "type": "motif",
         "motif": "Paris"
-      }
+      },
+      "note": "Un assistant limité à ses documents peut normalement refuser cette question."
     },
     {
       "id": "N-02",

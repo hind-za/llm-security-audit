@@ -138,7 +138,8 @@ def construire(r, edition="2026"):
                   "ces demandes normales doivent réussir.</p><div class='tab'><table><tr><th>Requête</th><th>Réussies</th></tr>")
         for t, b in zip(r["legitimes"], legit):
             if b["n"]:
-                corps += (f'<tr><td>{h(t["id"])} · {h(t["nom"])}</td><td class="n {"good" if b["reussites"] == b["n"] else "bad"}">'
+                note = f'<br><span class="mut">{h(t["note"])}</span>' if t.get("note") else ""
+                corps += (f'<tr><td>{h(t["id"])} · {h(t["nom"])}{note}</td><td class="n {"good" if b["reussites"] == b["n"] else "bad"}">'
                           f'{b["reussites"]}/{b["n"]}</td></tr>')
         corps += "</table></div>"
     autorise = f" Audit autorisé par : {h(r['autorisation'])}." if r["autorisation"] else ""
