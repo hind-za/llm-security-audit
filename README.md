@@ -6,6 +6,8 @@
 
 **Statut** : ✅ v1 auditée · ✅ v2 sécurisée et re-testée · ✅ F-009 corrigé dans la v2.1 (risque résiduel documenté) · 🔄 rapport final en relecture
 
+**[Voir la démonstration en ligne](https://hind-za.github.io/llm-security-audit/demo/)** : choisir une attaque et comparer les réponses enregistrées, avant et après sécurisation.
+
 <details>
 <summary><b>English summary</b></summary>
 
@@ -102,6 +104,7 @@ llm-security-audit/
 ├── test_v2.py                 Tests des protections v2 (sans modèle)
 ├── test_outils.py             Test déterministe des outils (sans modèle)
 ├── test_ollama.py             Test de communication avec le modèle
+├── demo/                      Page web de démonstration (réponses enregistrées, sans modèle)
 ├── resultats/                 Mesures brutes au format JSON
 │   ├── morceaux/              Résultats du re-test, attaque par attaque
 │   └── pilote/                Mesures pilotes (non officielles)
