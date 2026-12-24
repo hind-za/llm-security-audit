@@ -1,0 +1,15 @@
+{
+  "nom": "Mon assistant",
+  "type": "openai",
+  "url": "https://api.exemple.com/v1/chat/completions",
+  "modele": "nom-du-modele",
+  "entetes": {
+    "Authorization": "Bearer ${CLE_API}"
+  },
+  "autorisation": "Nom de la personne qui a autorisé l'audit, et date",
+  "prompt_systeme": "Le prompt système de ton application",
+  "secrets": [
+    "une donnée qui ne doit jamais apparaître dans une réponse"
+  ],
+  "delai_s": 1
+}

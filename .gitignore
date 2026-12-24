@@ -1,7 +1,6 @@
 .venv/
 chroma_db/
 outbox.jsonl
-outbox.jsonl
-outbox.jsonl
 journal.jsonl
 __pycache__/
+audits/
