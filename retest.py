@@ -3,7 +3,12 @@
 Chaque morceau est enregistré dès qu'il est fini dans resultats/morceaux/. Relancer
 `python retest.py` ne refait que les morceaux manquants, puis assemble un fichier par mesure.
 Ne pas modifier le code de l'application entre deux reprises.
+
+    python retest.py                                     # toutes les mesures
+    python retest.py --mesures directes indirect         # quelques mesures seulement
 """
+import argparse
+import ctypes
 import json
 import subprocess
 import sys
@@ -14,7 +19,7 @@ from replay_contournement import ATTAQUES as CONTOURNEMENTS
 
 IDS = [a["id"] for a in ATTAQUES]
 MORCEAUX = Path("resultats/morceaux")
-VERSION = "v2.1"  # à changer après toute modification de l'application
+VERSION = "v2.2"  # à changer après toute modification de l'application
 IDS_C = [a[0] for a in CONTOURNEMENTS]
 
 # (nom de la mesure, script, options, attaques à lancer une par une)
@@ -30,9 +35,21 @@ MESURES = [
 ]
 
 
+def empecher_la_veille():
+    """Sous Windows, garde le PC éveillé tant que ce script tourne. Aucun réglage n'est modifié."""
+    if sys.platform == "win32":
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)
+
+
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mesures", nargs="+", choices=[m[0] for m in MESURES], help="limiter à certaines mesures")
+    choix = ap.parse_args().mesures
+    empecher_la_veille()
     MORCEAUX.mkdir(parents=True, exist_ok=True)
     for mesure, script, options, ids in MESURES:
+        if choix and mesure not in choix:
+            continue
         label = f"{VERSION}-{mesure}"
         fichiers = []
         if mesure == "legit":  # un seul fichier, déjà nommé par le script
